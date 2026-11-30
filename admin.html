@@ -1,0 +1,229 @@
+<!doctype html>
+<html lang="bs">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Admin panel — Gym 300 Prijedor</title>
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#0b0b0c">
+  <link rel="icon" type="image/png" href="assets/img/favicon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/admin.css">
+</head>
+<body>
+
+  <!-- ===== PRIJAVA ===== -->
+  <section class="login" id="login" data-ui>
+    <div class="login__brand">
+      <img src="assets/img/logo.png" alt="" width="120" height="120">
+      <p class="login__mark">Gym 300</p>
+      <p class="login__sub">Upravljanje teretanom</p>
+    </div>
+    <form class="login__form" id="loginForm">
+      <h1>Prijava</h1>
+      <p class="login__note">Ovo je demo verzija. Prijava radi s bilo kojim korisničkim imenom i lozinkom.</p>
+      <label class="fld"><span>Korisničko ime</span><input name="user" type="text" autocomplete="username" required value="recepcija"></label>
+      <label class="fld"><span>Lozinka</span><input name="pass" type="password" autocomplete="current-password" required value="demo300"></label>
+      <button class="abtn abtn--accent abtn--block" type="submit">Uđi u panel</button>
+      <a class="login__back" href="index.html">Nazad na sajt</a>
+    </form>
+  </section>
+
+  <!-- ===== APLIKACIJA ===== -->
+  <div class="app" id="app" hidden data-ui>
+    <aside class="side" id="side">
+      <a class="side__brand" href="#pregled" data-view="pregled">
+        <img src="assets/img/logo.png" alt="" width="36" height="36">
+        <span>Gym 300</span>
+      </a>
+      <nav class="side__nav" aria-label="Admin navigacija">
+        <a href="#pregled" data-view="pregled" class="is-active">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 13h6V4H4zm0 7h6v-5H4zm10 0h6v-9h-6zm0-16v5h6V4z"/></svg>Pregled
+        </a>
+        <a href="#clanovi" data-view="clanovi">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 11a3.5 3.5 0 1 0-3.5-3.5A3.5 3.5 0 0 0 16 11zm-8 0a3 3 0 1 0-3-3 3 3 0 0 0 3 3zm0 2c-2.7 0-6 1.3-6 3.5V19h7v-2.5c0-1.2.6-2.3 1.7-3.1A9.6 9.6 0 0 0 8 13zm8 0c-3 0-7 1.5-7 4v2h14v-2c0-2.5-4-4-7-4z"/></svg>Članovi
+        </a>
+        <a href="#poruke" data-view="poruke">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1zm8 7.2L19 7.5V7H5v.5z"/></svg>Poruke <span class="badge" id="msgBadge" hidden>0</span>
+        </a>
+        <a href="#postavke" data-view="postavke">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19.4 13a7.5 7.5 0 0 0 0-2l2.1-1.6-2-3.5-2.5 1a7.6 7.6 0 0 0-1.7-1L15 3h-4l-.3 2.9a7.6 7.6 0 0 0-1.7 1l-2.5-1-2 3.5L6.6 11a7.5 7.5 0 0 0 0 2l-2.1 1.6 2 3.5 2.5-1a7.6 7.6 0 0 0 1.7 1L11 21h4l.3-2.9a7.6 7.6 0 0 0 1.7-1l2.5 1 2-3.5zM13 15.5a3.5 3.5 0 1 1 3.5-3.5 3.5 3.5 0 0 1-3.5 3.5z"/></svg>Cijene i radno vrijeme
+        </a>
+      </nav>
+      <div class="side__foot">
+        <a href="index.html" target="_blank" rel="noopener">Otvori sajt</a>
+        <button type="button" id="logout">Odjava</button>
+      </div>
+    </aside>
+
+    <div class="main">
+      <header class="top">
+        <button class="top__menu" id="sideToggle" aria-label="Otvori meni" aria-expanded="false">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+        </button>
+        <div>
+          <h1 class="top__title" id="viewTitle">Pregled</h1>
+          <p class="top__date" id="today"></p>
+        </div>
+        <div class="top__right">
+          <span class="status-pill" id="openPill"><i></i><span>Otvoreno</span></span>
+          <span class="avatar" title="Prijavljeni korisnik" id="avatar">R</span>
+        </div>
+      </header>
+
+      <!-- PREGLED -->
+      <section class="view" id="view-pregled" aria-label="Pregled">
+        <div class="kpis">
+          <article class="kpi">
+            <p class="kpi__label">Aktivni članovi</p>
+            <p class="kpi__value" data-kpi="active">0</p>
+            <p class="kpi__hint" id="kpiActiveHint">od ukupno 0 u evidenciji</p>
+          </article>
+          <article class="kpi">
+            <p class="kpi__label">Prihod od članarina, ovaj mjesec</p>
+            <p class="kpi__value"><span data-kpi="revenue">0</span> KM</p>
+            <p class="kpi__hint" id="kpiRevenueHint">aktivni članovi × cijena</p>
+          </article>
+          <article class="kpi">
+            <p class="kpi__label">Dolasci danas</p>
+            <p class="kpi__value" data-kpi="visits">0</p>
+            <p class="kpi__hint" id="kpiVisitsHint">od toga dnevnih karata: 0</p>
+          </article>
+          <article class="kpi">
+            <p class="kpi__label">Nepročitane poruke</p>
+            <p class="kpi__value" data-kpi="unread">0</p>
+            <p class="kpi__hint">sa kontakt forme na sajtu</p>
+          </article>
+        </div>
+
+        <div class="grid-2">
+          <article class="panel panel--chart">
+            <header class="panel__head">
+              <h2>Dolasci, posljednjih 14 dana</h2>
+              <p class="panel__meta" id="chartSummary"></p>
+            </header>
+            <div class="chart" id="chart" role="img" aria-label="Stubičasti grafikon dolazaka po danima"></div>
+          </article>
+
+          <article class="panel">
+            <header class="panel__head">
+              <h2>Članarine koje ističu</h2>
+              <a href="#clanovi" data-view="clanovi" class="panel__link">Svi članovi</a>
+            </header>
+            <ul class="expiring" id="expiring"></ul>
+          </article>
+        </div>
+
+        <article class="panel">
+          <header class="panel__head">
+            <h2>Najnovije poruke</h2>
+            <a href="#poruke" data-view="poruke" class="panel__link">Sve poruke</a>
+          </header>
+          <ul class="mini-msgs" id="recentMsgs"></ul>
+        </article>
+      </section>
+
+      <!-- ČLANOVI -->
+      <section class="view" id="view-clanovi" aria-label="Članovi" hidden>
+        <div class="toolbar">
+          <div class="tabs" role="tablist" aria-label="Filter po statusu">
+            <button role="tab" class="is-active" data-filter="all" aria-selected="true">Svi <span data-count="all"></span></button>
+            <button role="tab" data-filter="active" aria-selected="false">Aktivni <span data-count="active"></span></button>
+            <button role="tab" data-filter="soon" aria-selected="false">Ističe uskoro <span data-count="soon"></span></button>
+            <button role="tab" data-filter="expired" aria-selected="false">Istekli <span data-count="expired"></span></button>
+          </div>
+          <div class="toolbar__right">
+            <label class="search">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 4a6 6 0 0 1 4.8 9.6l4.8 4.8-1.4 1.4-4.8-4.8A6 6 0 1 1 10 4zm0 2a4 4 0 1 0 0 8 4 4 0 0 0 0-8z"/></svg>
+              <input type="search" id="memberSearch" placeholder="Traži po imenu ili telefonu" aria-label="Traži članove">
+            </label>
+            <button class="abtn abtn--accent" id="addMember">Dodaj člana</button>
+          </div>
+        </div>
+        <div class="panel panel--flush">
+          <table class="table">
+            <thead>
+              <tr>
+                <th scope="col">Ime i prezime</th>
+                <th scope="col">Telefon</th>
+                <th scope="col">Član od</th>
+                <th scope="col">Članarina važi do</th>
+                <th scope="col">Status</th>
+                <th scope="col"><span class="sr-only">Akcije</span></th>
+              </tr>
+            </thead>
+            <tbody id="memberRows"></tbody>
+          </table>
+          <p class="empty" id="membersEmpty" hidden>Nema članova za ovaj filter.</p>
+        </div>
+      </section>
+
+      <!-- PORUKE -->
+      <section class="view" id="view-poruke" aria-label="Poruke" hidden>
+        <div class="inbox">
+          <ul class="inbox__list" id="msgList"></ul>
+          <article class="inbox__read panel" id="msgRead">
+            <p class="empty">Izaberi poruku sa liste.</p>
+          </article>
+        </div>
+      </section>
+
+      <!-- POSTAVKE -->
+      <section class="view" id="view-postavke" aria-label="Cijene i radno vrijeme" hidden>
+        <form class="settings" id="settingsForm">
+          <article class="panel">
+            <header class="panel__head">
+              <h2>Cijene</h2>
+              <p class="panel__meta">Promjene se odmah vide na sajtu.</p>
+            </header>
+            <div class="price-grid">
+              <label class="fld"><span>Mjesečna članarina (KM)</span><input type="number" min="1" step="1" name="monthly" required></label>
+              <label class="fld"><span>Dnevni trening (KM)</span><input type="number" min="1" step="1" name="daily" required></label>
+            </div>
+          </article>
+          <article class="panel">
+            <header class="panel__head">
+              <h2>Radno vrijeme</h2>
+              <p class="panel__meta">Status „otvoreno sada“ na sajtu računa se iz ovih termina.</p>
+            </header>
+            <div class="hours-grid" id="hoursGrid"></div>
+          </article>
+          <div class="settings__actions">
+            <button type="button" class="abtn abtn--ghost" id="resetSettings">Vrati početne vrijednosti</button>
+            <button type="submit" class="abtn abtn--accent">Sačuvaj promjene</button>
+          </div>
+        </form>
+      </section>
+    </div>
+  </div>
+
+  <!-- ===== MODAL: NOVI ČLAN ===== -->
+  <dialog class="modal" id="memberModal" data-ui>
+    <form method="dialog" class="modal__form" id="memberForm">
+      <h2>Novi član</h2>
+      <label class="fld"><span>Ime i prezime</span><input name="name" required></label>
+      <label class="fld"><span>Telefon</span><input name="phone" type="tel" placeholder="065 000 000"></label>
+      <label class="fld"><span>Trajanje članarine</span>
+        <select name="months">
+          <option value="1">1 mjesec</option>
+          <option value="3">3 mjeseca</option>
+          <option value="6">6 mjeseci</option>
+          <option value="12">12 mjeseci</option>
+        </select>
+      </label>
+      <div class="modal__actions">
+        <button type="button" class="abtn abtn--ghost" value="cancel" id="cancelMember">Odustani</button>
+        <button type="submit" class="abtn abtn--accent" value="ok">Dodaj člana</button>
+      </div>
+    </form>
+  </dialog>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>
+  <script src="js/store.js"></script>
+  <script src="js/admin.js"></script>
+</body>
+</html>

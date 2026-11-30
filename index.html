@@ -1,0 +1,321 @@
+<!doctype html>
+<html lang="bs">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Gym 300 Prijedor — teretana na tri nivoa u centru grada</title>
+  <meta name="description" content="Gym 300 Prijedor: savremeno opremljena teretana na tri uređena nivoa u samom centru Prijedora, Vidovdanska 10. Mjesečna članarina 50 KM, dnevni trening 7 KM.">
+  <meta name="theme-color" content="#0b0b0c">
+  <link rel="icon" type="image/png" href="assets/img/favicon.png">
+  <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <script>document.documentElement.classList.add('js','is-loading');setTimeout(function(){document.documentElement.classList.remove('is-loading')},6000);</script>
+</head>
+<body>
+
+  <!-- ===== LOADER ===== -->
+  <div class="loader" id="loader" aria-hidden="true">
+    <div class="loader__panel loader__panel--top"></div>
+    <div class="loader__panel loader__panel--bottom"></div>
+    <div class="loader__inner">
+      <img class="loader__logo" src="assets/img/logo.png" alt="" width="96" height="96">
+      <div class="loader__count"><span id="loaderCount">000</span></div>
+      <div class="loader__bar"><span id="loaderBar"></span></div>
+      <p class="loader__word">Prijedor</p>
+    </div>
+  </div>
+
+  <!-- ===== NAV ===== -->
+  <header class="nav" id="nav">
+    <a class="nav__brand" href="#top" aria-label="Gym 300, na vrh stranice">
+      <img src="assets/img/logo.png" alt="" width="44" height="44">
+      <span>Gym 300</span>
+    </a>
+    <nav class="nav__links" aria-label="Glavna navigacija">
+      <a href="#o-nama">O nama</a>
+      <a href="#nivoi">Nivoi</a>
+      <a href="#cjenovnik">Cjenovnik</a>
+      <a href="#radno-vrijeme">Radno vrijeme</a>
+      <a href="#kontakt">Kontakt</a>
+    </nav>
+    <a class="btn btn--accent nav__cta" href="#cjenovnik">Postani član</a>
+    <button class="nav__menu" id="menuBtn" aria-expanded="false" aria-controls="mobileMenu">Meni</button>
+  </header>
+
+  <div class="mobile-menu" id="mobileMenu" hidden>
+    <nav aria-label="Mobilna navigacija">
+      <a href="#o-nama">O nama</a>
+      <a href="#nivoi">Nivoi</a>
+      <a href="#cjenovnik">Cjenovnik</a>
+      <a href="#radno-vrijeme">Radno vrijeme</a>
+      <a href="#kontakt">Kontakt</a>
+    </nav>
+    <a class="btn btn--accent btn--block" href="tel:+38765804064">Pozovi 065 804 064</a>
+  </div>
+
+  <main id="top">
+
+    <!-- ===== HERO ===== -->
+    <section class="hero" aria-labelledby="heroTitle">
+      <div class="hero__type wrap">
+        <h1 class="hero__title" id="heroTitle" aria-label="Gym 300 Prijedor">
+          <span class="hero__line hero__line--one" aria-hidden="true">
+            <span class="hero__word">Gym</span>
+            <span class="hero__slot"><img src="assets/img/helmet-hero.webp" alt="" width="1400" height="1867" fetchpriority="high"></span>
+            <span class="hero__word">300</span>
+          </span>
+          <span class="hero__line hero__line--two" aria-hidden="true"><span class="hero__word">Prijedor</span></span>
+        </h1>
+        <div class="hero__meta">
+          <p class="hero__lead">Savremeno opremljena teretana na tri uređena nivoa, u samom centru Prijedora.</p>
+          <div class="hero__actions">
+            <a class="btn btn--accent" href="#cjenovnik">Pogledaj cijene</a>
+            <p class="status" data-status><span class="status__dot"></span><span data-status-text>Vidovdanska 10, Prijedor</span></p>
+          </div>
+        </div>
+      </div>
+      <figure class="hero__media">
+        <div class="hero__media-inner">
+          <img src="assets/img/plates-floor.webp" alt="Sportista slaže tegove na olimpijsku šipku na podu teretane" width="1920" height="1280">
+        </div>
+      </figure>
+    </section>
+
+    <!-- ===== O NAMA ===== -->
+    <section class="about section wrap" id="o-nama" aria-labelledby="aboutTitle">
+      <aside class="about__facts" data-reveal>
+        <h2 class="about__title" id="aboutTitle">Klub s tradicijom</h2>
+        <dl>
+          <div><dt>Adresa</dt><dd>Vidovdanska 10, centar Prijedora</dd></div>
+          <div><dt>Tradicija</dt><dd>Više od 25 godina bodibildinga u gradu</dd></div>
+          <div><dt>Ocjena</dt><dd>4,8 od 5 na Googleu, 42 recenzije</dd></div>
+        </dl>
+      </aside>
+      <div class="about__text">
+        <p class="statement" data-split>
+          <img class="about__portrait" src="assets/img/prijedor-1912.webp" alt="Glavna ulica u Prijedoru na staroj fotografiji iz 1912. godine" width="1200" height="861" loading="lazy">
+          <strong>Gym 300</strong> nastavlja tradiciju Body Building kluba 300 i nekadašnjeg kluba Karađorđe, dugu više od 25 godina. U decembru 2023. otvorili smo novu teretanu u Vidovdanskoj 10: tri uređena nivoa, savremena oprema i uslovi za svaki trening.
+        </p>
+        <p class="statement statement--soft" data-split>Ime nosimo po tri stotine Spartanaca. Ne tražimo savršene, tražimo uporne.</p>
+      </div>
+    </section>
+
+    <!-- ===== NIVOI ===== -->
+    <section class="levels section" id="nivoi" aria-labelledby="levelsTitle">
+      <div class="levels__intro wrap">
+        <h2 class="display-l" id="levelsTitle" data-split-lines>Tri nivoa, jedan cilj</h2>
+        <p class="levels__lead" data-reveal>Svaki sprat ima svoj posao. Kreni od mašina u prizemlju, završi u sauni.</p>
+      </div>
+      <div class="levels__indicator" aria-hidden="true">
+        <span class="levels__floor" data-floor-label>Prizemlje</span>
+        <span class="levels__track"><span class="levels__thumb" data-floor-thumb></span></span>
+      </div>
+
+      <article class="level wrap" data-level="Prizemlje">
+        <div class="level__body">
+          <h3 class="level__title">Mašine i bučice</h3>
+          <p>24 Technogym mašine, kompletan set bučica i podesive klupe. Sve što treba za trening cijelog tijela, na jednom mjestu i bez čekanja na red.</p>
+        </div>
+        <figure class="level__photo level__photo--a">
+          <img src="assets/img/dumbbell.webp" alt="Ruka podiže bučicu u teretani" width="1000" height="1498" loading="lazy">
+        </figure>
+      </article>
+
+      <article class="level wrap" data-level="Gornji nivo">
+        <div class="level__body">
+          <h3 class="level__title">Slobodni tegovi</h3>
+          <p>Stalci za čučanj, olimpijske šipke i tegovi za ozbiljan rad na snazi. Mrtvo dizanje, potisak, čučanj: prostora ima za svakoga.</p>
+        </div>
+        <figure class="level__photo level__photo--b">
+          <img src="assets/img/deadlift.webp" alt="Vježbač izvodi mrtvo dizanje sa šipkom" width="1400" height="935" loading="lazy">
+        </figure>
+      </article>
+
+      <article class="level wrap" data-level="Donji nivo">
+        <div class="level__body">
+          <h3 class="level__title">Kondicija i sauna</h3>
+          <p>Otvoren prostor za funkcionalni trening, crossbox i kružne treninge. Poslije treninga sauna, za mišiće koji su odradili svoje.</p>
+        </div>
+        <figure class="level__photo level__photo--c">
+          <img src="assets/img/weightlifting.webp" alt="Dizač tegova drži šipku iznad glave u iskoraku" width="1000" height="1280" loading="lazy">
+        </figure>
+      </article>
+    </section>
+
+    <!-- ===== CJENOVNIK ===== -->
+    <section class="pricing" id="cjenovnik" aria-labelledby="pricingTitle">
+      <div class="wrap">
+        <h2 class="pricing__title" id="pricingTitle">
+          <span class="pricing__line" data-split-lines>Mjesec treninga</span>
+          <span class="pricing__line">za <span class="pricing__price"><span data-price="monthly">50</span>&nbsp;KM</span></span>
+        </h2>
+        <div class="pricing__row">
+          <p class="pricing__lead" data-reveal>Neograničen dolazak na sva tri nivoa, svaki dan u radnom vremenu. Dolaziš povremeno? Dnevni trening je <strong><span data-price="daily">7</span> KM</strong>.</p>
+          <div class="pricing__cta" data-reveal>
+            <a class="btn btn--ink" href="#kontakt" data-interest="Mjesečna članarina">Učlani se</a>
+            <a class="link" href="#kontakt" data-interest="Dnevni trening">Dnevni trening, <span data-price="daily">7</span> KM</a>
+          </div>
+        </div>
+
+        <div class="calc" data-reveal>
+          <div class="calc__control">
+            <label class="calc__label" for="visits">Treniram <output class="calc__visits" for="visits" id="visitsOut">12</output> <span id="putaWord">puta</span> mjesečno</label>
+            <div class="calc__range">
+              <input type="range" id="visits" min="1" max="30" value="12" step="1" aria-describedby="calcResult">
+            </div>
+          </div>
+          <p class="calc__result" id="calcResult" aria-live="polite">12 dolazaka po 7 KM je 84 KM. Mjesečna članarina ti štedi 34 KM.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== GALERIJA ===== -->
+    <section class="gallery" id="galerija" aria-labelledby="galleryTitle">
+      <h2 class="gallery__title" id="galleryTitle">
+        <span>Znoj</span>
+        <span>ne laže</span>
+      </h2>
+      <figure class="print print--one" tabindex="0">
+        <img src="assets/img/squat.webp" alt="Vježbačica izvodi čučanj sa šipkom" width="1400" height="935" loading="lazy">
+      </figure>
+      <figure class="print print--two" tabindex="0">
+        <img src="assets/img/plates-wall.webp" alt="Šipke s tegovima na podu teretane ispred crvenog zida" width="1024" height="683" loading="lazy">
+      </figure>
+      <figure class="print print--three" tabindex="0">
+        <img src="assets/img/helmet-athens.webp" alt="Bronzana korintska kaciga iz šestog vijeka prije nove ere" width="1200" height="1232" loading="lazy">
+      </figure>
+      <p class="gallery__note">Svaki dan, svaki nivo, svaki trening.</p>
+    </section>
+
+    <!-- ===== RADNO VRIJEME ===== -->
+    <section class="hours section wrap" id="radno-vrijeme" aria-labelledby="hoursTitle">
+      <h2 class="hours__title" id="hoursTitle">Radno vrijeme</h2>
+      <ul class="hours__list" id="hoursList">
+        <li data-day="0">ponedjeljak 08–23,</li>
+        <li data-day="1">utorak 08–23,</li>
+        <li data-day="2">srijeda 08–23,</li>
+        <li data-day="3">četvrtak 08–23,</li>
+        <li data-day="4">petak 08–23,</li>
+        <li data-day="5">subota 08–23,</li>
+        <li data-day="6">nedjelja 16–21.</li>
+      </ul>
+      <p class="hours__now status" data-status><span class="status__dot"></span><span data-status-text>Najveća gužva je obično oko 17 h.</span></p>
+    </section>
+
+    <!-- ===== KONTAKT ===== -->
+    <section class="contact section" id="kontakt" aria-labelledby="contactTitle">
+      <div class="contact__grid wrap">
+        <div class="contact__info">
+          <h2 class="display-m" id="contactTitle" data-split-lines>Svrati ili nam piši</h2>
+          <p class="statement statement--small" data-reveal>Pitanja o članarini, treninzima ili terminima? Odgovaramo istog dana, a vrata su otvorena svaki dan.</p>
+          <div class="contact__card" data-reveal>
+            <img src="assets/img/prijedor-street.webp" alt="Pješačka zona u centru Prijedora" width="1200" height="900" loading="lazy">
+            <div>
+              <p class="contact__q">Najbrže je telefonom</p>
+              <a class="link link--big" href="tel:+38765804064">065 804 064</a>
+              <a class="link link--big" href="https://www.instagram.com/gym300_prijedor/" target="_blank" rel="noopener">@gym300_prijedor</a>
+              <p class="contact__small">Vidovdanska 10, 79000 Prijedor</p>
+            </div>
+          </div>
+        </div>
+
+        <form class="form" id="contactForm" novalidate data-reveal>
+          <div class="form__row">
+            <div class="field">
+              <label for="f-name">Ime i prezime</label>
+              <input id="f-name" name="name" type="text" autocomplete="name" required>
+              <span class="field__error" aria-live="polite"></span>
+            </div>
+            <div class="field">
+              <label for="f-phone">Telefon</label>
+              <input id="f-phone" name="phone" type="tel" autocomplete="tel" inputmode="tel">
+              <span class="field__error" aria-live="polite"></span>
+            </div>
+          </div>
+          <div class="field">
+            <label for="f-email">E-mail</label>
+            <input id="f-email" name="email" type="email" autocomplete="email" required>
+            <span class="field__error" aria-live="polite"></span>
+          </div>
+          <fieldset class="field field--chips">
+            <legend>Zanima me</legend>
+            <div class="chips">
+              <label><input type="radio" name="interest" value="Mjesečna članarina" checked><span>Mjesečna članarina</span></label>
+              <label><input type="radio" name="interest" value="Dnevni trening"><span>Dnevni trening</span></label>
+              <label><input type="radio" name="interest" value="Personalni trening"><span>Personalni trening</span></label>
+              <label><input type="radio" name="interest" value="Nešto drugo"><span>Nešto drugo</span></label>
+            </div>
+          </fieldset>
+          <div class="field">
+            <label for="f-msg">Poruka</label>
+            <textarea id="f-msg" name="message" rows="4" required></textarea>
+            <span class="field__error" aria-live="polite"></span>
+          </div>
+          <button class="btn btn--accent btn--wide" type="submit"><span class="btn__label">Pošalji poruku</span></button>
+          <div class="form__success" id="formSuccess" hidden>
+            <p class="display-m">Hvala, poruka je stigla.</p>
+            <p>Javljamo se uskoro. Do tada, vidimo se u Vidovdanskoj 10.</p>
+            <button type="button" class="link" id="formAgain">Pošalji novu poruku</button>
+          </div>
+        </form>
+      </div>
+
+      <div class="map wrap" data-reveal>
+        <iframe
+          title="Gym 300 na Google mapi, Vidovdanska 10, Prijedor"
+          src="https://maps.google.com/maps?q=44.9801875,16.7118125&z=17&hl=bs&output=embed"
+          loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
+        <a class="map__pin" href="https://www.google.com/maps/search/?api=1&query=Body+Building+Club+300+Vidovdanska+10+Prijedor" target="_blank" rel="noopener">
+          <strong>Gym 300</strong>
+          <span>Vidovdanska 10, Prijedor</span>
+          <span class="map__go">Otvori u Google mapama</span>
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <!-- ===== FOOTER ===== -->
+  <footer class="footer" aria-labelledby="footerTitle">
+    <div class="footer__top wrap">
+      <div class="footer__invite">
+        <h2 class="display-l" id="footerTitle">Vidimo se<br>na treningu</h2>
+        <a class="btn btn--accent" href="tel:+38765804064">Pozovi 065 804 064</a>
+      </div>
+      <ul class="footer__links">
+        <li><a href="https://www.instagram.com/gym300_prijedor/" target="_blank" rel="noopener">Instagram</a></li>
+        <li><a href="https://www.facebook.com/search/top?q=Body%20Building%20Club%20300" target="_blank" rel="noopener">Facebook</a></li>
+        <li><a href="https://www.google.com/maps/search/?api=1&query=Body+Building+Club+300+Vidovdanska+10+Prijedor" target="_blank" rel="noopener">Google mape</a></li>
+        <li><a href="admin.html">Admin panel</a></li>
+      </ul>
+    </div>
+    <div class="footer__legal wrap">
+      <span>© <span id="year">2026</span> Gym 300 Prijedor · Vidovdanska 10</span>
+      <details class="credits">
+        <summary>Zasluge za fotografije</summary>
+        <ul>
+          <li>Korintska kaciga, Staatliche Antikensammlungen, CC0, Wikimedia Commons</li>
+          <li>Korintska kaciga 15153, Nacionalni arheološki muzej Atina, foto Jebulon, CC0, Wikimedia Commons</li>
+          <li>Skelton Gym Powerlifting Competition, foto U.S. Air Force, Senior Airman Haiden Morris, javno vlasništvo</li>
+          <li>Bučica, mrtvo dizanje i čučanj, foto Nenad Stojković, CC BY 2.0, Wikimedia Commons</li>
+          <li>Weightlifting Training at 2018 Summer Youth Olympics, foto Martin Rulsch, CC BY-SA 4.0, Wikimedia Commons</li>
+          <li>Free weight bar plates, rawpixel, CC0</li>
+          <li>Prijedor 1912, javno vlasništvo, Wikimedia Commons</li>
+          <li>Pedestrian street Prijedor, foto Cdti87, CC BY-SA 3.0, Wikimedia Commons</li>
+        </ul>
+      </details>
+    </div>
+    <div class="footer__mark" aria-hidden="true"><span>Gym 300</span></div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/SplitText.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/Draggable.min.js"></script>
+  <script src="https://unpkg.com/lenis@1.3.4/dist/lenis.min.js"></script>
+  <script src="js/store.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
