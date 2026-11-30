@@ -97,7 +97,7 @@ svg { width: 20px; height: 20px; fill: currentColor; flex: none; }
 .login__brand img { width: 120px; height: 120px; margin-bottom: auto; }
 .login__mark {
   font-size: clamp(80px, 13vw, 220px);
-  font-variation-settings: "wdth" 70;
+  font-stretch: 70%;
   font-weight: 900;
   text-transform: uppercase;
   line-height: .82;
@@ -137,7 +137,7 @@ svg { width: 20px; height: 20px; fill: currentColor; flex: none; }
   gap: 10px;
   text-decoration: none;
   font-weight: 800;
-  font-variation-settings: "wdth" 75;
+  font-stretch: 75%;
   text-transform: uppercase;
   font-size: 18px;
   padding: 0 8px 22px;
@@ -262,7 +262,7 @@ svg { width: 20px; height: 20px; fill: currentColor; flex: none; }
 .kpi__value {
   font-size: 40px;
   font-weight: 850;
-  font-variation-settings: "wdth" 75;
+  font-stretch: 75%;
   letter-spacing: -0.02em;
   line-height: 1.1;
   margin-top: 6px;

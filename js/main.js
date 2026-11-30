@@ -199,17 +199,17 @@
   /* ---------- navigacija ---------- */
   const nav = $('#nav');
   let lastY = 0;
-  ScrollTrigger.create({
-    start: 0,
-    end: 'max',
-    onUpdate(self) {
-      const y = self.scroll();
-      nav.classList.toggle('is-solid', y > 40);
-      const goingDown = y > lastY;
-      nav.classList.toggle('is-hidden', goingDown && y > 480 && menu.hidden);
+  function onScroll() {
+    const y = window.scrollY || document.documentElement.scrollTop || 0;
+    nav.classList.toggle('is-solid', y > 40);
+    if (Math.abs(y - lastY) > 4) {
+      nav.classList.toggle('is-hidden', y > lastY && y > 480 && menu.hidden);
       lastY = y;
-    },
-  });
+    }
+  }
+  window.addEventListener('scroll', onScroll, { passive: true });
+  if (lenis) lenis.on('scroll', onScroll);
+  onScroll();
   $$('.nav__links a').forEach((a) => {
     const sec = $(a.getAttribute('href'));
     if (!sec) return;
@@ -227,10 +227,16 @@
   function heroIntro() {
     const tl = gsap.timeline({ defaults: { ease: 'expo.out' } });
     let words = $$('.hero__word');
+    let split = null;
     if (window.SplitText) {
-      const split = SplitText.create('.hero__word', { type: 'chars', mask: 'chars' });
+      split = SplitText.create('.hero__word', { type: 'chars', mask: 'chars' });
       words = split.chars;
     }
+    // nakon ulaza vrati običan tekst (Safari zna ne iscrtati maskirana slova dok se ne skroluje)
+    tl.eventCallback('onComplete', () => {
+      if (split) split.revert();
+      gsap.set('.hero__slot, .hero__slot img', { clearProps: 'transform,clipPath' });
+    });
     tl.from(words, { yPercent: 115, duration: 1.2, stagger: .035 })
       .fromTo('.hero__slot', { clipPath: 'inset(0 50% 0 50%)' }, { clipPath: 'inset(0 0% 0 0%)', duration: 1.3, ease: 'expo.inOut' }, .15)
       .from('.hero__slot img', { scale: 1.5, duration: 1.6 }, .15)

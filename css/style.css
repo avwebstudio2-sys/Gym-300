@@ -45,11 +45,17 @@ body {
   font-family: var(--font);
   font-size: var(--t-body);
   line-height: 1.55;
-  font-variation-settings: "wdth" 100;
+  font-stretch: 100%;
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
   overflow-x: hidden;
 }
+/* iOS Safari ne poštuje overflow-x: hidden na body pri umanjivanju stranice */
+@supports (overflow: clip) {
+  html, body { overflow-x: clip; }
+}
+main, footer, section { max-width: 100%; }
+.hero__title { max-width: 100%; }
 
 img { display: block; max-width: 100%; height: auto; }
 a { color: inherit; }
@@ -71,7 +77,7 @@ ul { list-style: none; }
 .gallery__title,
 .footer__mark,
 .loader__count {
-  font-variation-settings: "wdth" 70;
+  font-stretch: 70%;
   font-weight: 850;
   text-transform: uppercase;
   letter-spacing: -0.02em;
@@ -255,7 +261,7 @@ html:not(.js) .loader { display: none; }
   gap: 12px;
   text-decoration: none;
   font-weight: 800;
-  font-variation-settings: "wdth" 75;
+  font-stretch: 75%;
   text-transform: uppercase;
   font-size: 20px;
   letter-spacing: .01em;
@@ -314,7 +320,7 @@ html:not(.js) .loader { display: none; }
 .mobile-menu nav { display: grid; gap: 6px; }
 .mobile-menu nav a {
   font-size: clamp(40px, 12vw, 64px);
-  font-variation-settings: "wdth" 70;
+  font-stretch: 70%;
   font-weight: 850;
   text-transform: uppercase;
   text-decoration: none;
@@ -474,7 +480,7 @@ html:not(.js) .loader { display: none; }
   content: attr(data-level);
   grid-column: 1;
   font-size: clamp(30px, 3.4vw, 52px);
-  font-variation-settings: "wdth" 70;
+  font-stretch: 70%;
   font-weight: 850;
   text-transform: uppercase;
   line-height: 1;
@@ -486,7 +492,7 @@ html:not(.js) .loader { display: none; }
 .level__body { grid-column: 2; max-width: 46ch; }
 .level__title {
   font-size: clamp(30px, 3.4vw, 52px);
-  font-variation-settings: "wdth" 75;
+  font-stretch: 75%;
   font-weight: 800;
   line-height: 1;
   letter-spacing: -0.02em;
@@ -638,7 +644,7 @@ input[type="range"]:focus-visible { outline-color: #fff; }
   flex-wrap: wrap;
   column-gap: .32em;
   font-size: clamp(36px, 5.2vw, 84px);
-  font-variation-settings: "wdth" 72;
+  font-stretch: 72%;
   font-weight: 800;
   line-height: 1.04;
   letter-spacing: -0.02em;
@@ -758,7 +764,7 @@ input[type="range"]:focus-visible { outline-color: #fff; }
   transition: transform .3s var(--ease-out);
 }
 .map__pin:hover { transform: translateY(-4px); }
-.map__pin strong { font-size: 22px; font-weight: 850; font-variation-settings: "wdth" 75; text-transform: uppercase; }
+.map__pin strong { font-size: 22px; font-weight: 850; font-stretch: 75%; text-transform: uppercase; }
 .map__pin span { color: var(--muted); font-size: 15px; }
 .map__pin .map__go { color: var(--ink); font-weight: 700; margin-top: 8px; text-decoration: underline; text-decoration-color: var(--accent); text-decoration-thickness: 2px; text-underline-offset: .2em; }
 
