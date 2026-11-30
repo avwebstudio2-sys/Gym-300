@@ -65,8 +65,11 @@
     $('#avatar').textContent = user.charAt(0);
     route(animate);
     if (animate && hasGsap) {
-      gsap.from('.side', { x: -40, opacity: 0, duration: .7, ease: 'expo.out' });
-      gsap.from('.top', { y: -16, opacity: 0, duration: .6, ease: 'expo.out', delay: .1 });
+      // bočni meni animiramo samo na desktopu; na telefonu je skriven van ekrana preko CSS-a
+      if (window.matchMedia('(min-width: 901px)').matches) {
+        gsap.from('.side', { x: -40, opacity: 0, duration: .7, ease: 'expo.out', clearProps: 'transform,opacity' });
+      }
+      gsap.from('.top', { y: -16, opacity: 0, duration: .6, ease: 'expo.out', delay: .1, clearProps: 'transform,opacity' });
     }
   }
 
@@ -130,12 +133,18 @@
   /* ---------- mobilni meni ---------- */
   const side = $('#side');
   const sideToggle = $('#sideToggle');
-  function closeSide() { side.classList.remove('is-open'); sideToggle.setAttribute('aria-expanded', 'false'); }
-  sideToggle.addEventListener('click', () => {
-    const open = !side.classList.contains('is-open');
+  const backdrop = $('#sideBackdrop');
+  function setSide(open) {
     side.classList.toggle('is-open', open);
+    backdrop.classList.toggle('is-open', open);
     sideToggle.setAttribute('aria-expanded', String(open));
-  });
+    document.documentElement.classList.toggle('side-locked', open);
+  }
+  function closeSide() { setSide(false); }
+  sideToggle.addEventListener('click', () => setSide(!side.classList.contains('is-open')));
+  backdrop.addEventListener('click', closeSide);
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeSide(); });
+  window.matchMedia('(min-width: 901px)').addEventListener('change', closeSide);
 
   /* ---------- podaci za grafikon (demo, stabilni po danu) ---------- */
   function seeded(n) {
@@ -244,11 +253,11 @@
         const st = status(m);
         return `<tr data-id="${m.id}">
           <td class="name">${esc(m.name)}</td>
-          <td class="num">${esc(m.phone) || '—'}</td>
-          <td class="num">${fmtDate(m.joined)}</td>
-          <td class="num">${fmtDate(m.expires)}</td>
-          <td><span class="chip chip--${st}">${STATUS_LABEL[st]}</span></td>
-          <td><div class="acts">
+          <td class="num" data-label="Telefon">${esc(m.phone) || '—'}</td>
+          <td class="num joined" data-label="Član od">${fmtDate(m.joined)}</td>
+          <td class="num" data-label="Važi do">${fmtDate(m.expires)}</td>
+          <td class="st"><span class="chip chip--${st}">${STATUS_LABEL[st]}</span></td>
+          <td class="ac"><div class="acts">
             <button class="abtn abtn--sm" data-act="extend">Produži 30 dana</button>
             <button class="icon-btn" data-act="delete" aria-label="Obriši člana ${esc(m.name)}" title="Obriši">
               <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3h6l1 2h4v2H4V5h4zm-3 6h12l-1 12H7z"/></svg>
@@ -392,7 +401,13 @@
   }
   $('#msgList').addEventListener('click', (e) => {
     const li = e.target.closest('li[data-id]');
-    if (li) showMsg(li.dataset.id);
+    if (!li) return;
+    showMsg(li.dataset.id);
+    // na telefonu je poruka ispod liste, pa skrolaj do nje
+    if (window.innerWidth <= 900) {
+      const top = $('#msgRead').getBoundingClientRect().top + window.scrollY - 90;
+      window.scrollTo({ top, behavior: 'smooth' });
+    }
   });
   $('#msgList').addEventListener('keydown', (e) => {
     const li = e.target.closest('li[data-id]');
