@@ -149,7 +149,8 @@
     menu.hidden = !open;
     menuBtn.setAttribute('aria-expanded', String(open));
     menuBtn.textContent = open ? 'Zatvori' : 'Meni';
-    document.body.style.overflow = open ? 'hidden' : '';
+    document.documentElement.style.overflow = open ? 'hidden' : '';
+    if (window.__lenis) open ? window.__lenis.stop() : window.__lenis.start();
     if (open && window.gsap && !reduce) {
       gsap.from($$('nav a', menu), { yPercent: 100, opacity: 0, stagger: .06, duration: .6, ease: 'expo.out' });
     }
@@ -175,6 +176,7 @@
   let lenis = null;
   if (window.Lenis && !reduce) {
     lenis = new Lenis({ duration: 1.15, easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)) });
+    window.__lenis = lenis;
     lenis.on('scroll', ScrollTrigger.update);
     gsap.ticker.add((t) => lenis.raf(t * 1000));
     gsap.ticker.lagSmoothing(0);
@@ -421,7 +423,8 @@
       p.addEventListener('focus', () => { p.style.zIndex = ++zTop; straighten(); });
       p.addEventListener('blur', tilt);
     });
-    if (window.Draggable) {
+    // prevlačenje samo mišem; na dodir bi blokiralo skrolovanje stranice
+    if (window.Draggable && window.matchMedia('(pointer: fine)').matches) {
       Draggable.create(prints, {
         bounds: '.gallery',
         edgeResistance: .7,

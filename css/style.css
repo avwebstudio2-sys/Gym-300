@@ -847,17 +847,24 @@ input[type="range"]:focus-visible { outline-color: #fff; }
   .hero { padding-top: 92px; }
   .hero__title { font-size: 16.4vw; }
   .hero__slot { width: 2em; }
+  .hero__lead { font-size: 20px; }
   .hero__meta { flex-direction: column; align-items: flex-start; gap: 24px; margin-top: 28px; }
   .hero__actions { justify-content: flex-start; gap: 18px; }
   .hero__media { min-height: 260px; margin-top: 32px; }
 
-  .about { display: block; }
-  .about__text { margin-bottom: 40px; }
+  .about { display: flex; flex-direction: column; }
   .about__facts { display: contents; }
-  .about__title { margin-bottom: 18px; }
-  .about__facts dl { grid-template-columns: repeat(3, 1fr); gap: 14px; margin-top: 36px; }
-  .about__facts dd { font-size: 14px; }
-  .about__text { order: 0; }
+  .about__title { order: 0; margin-bottom: 20px; }
+  .about__text { order: 1; }
+  .about__facts dl { order: 2; gap: 4px; margin-top: 40px; }
+  .about__facts dl > div {
+    display: grid;
+    grid-template-columns: 88px 1fr;
+    gap: 12px;
+    padding: 14px 16px;
+    background: var(--surface);
+  }
+  .about__facts dd { font-size: 16px; max-width: none; }
   .statement { font-size: 22px; line-height: 1.28; }
   .about__portrait { width: 5.1em; height: 5.1em; }
 
@@ -886,10 +893,14 @@ input[type="range"]:focus-visible { outline-color: #fff; }
 
   .hours__list { font-size: 9.4vw; }
 
-  .contact__grid { grid-template-columns: 1fr; }
+  .contact__grid { grid-template-columns: minmax(0, 1fr); }
+  .contact__card { gap: 18px; }
+  .contact__card > div { min-width: 0; }
+  .link--big { font-size: 18px; overflow-wrap: anywhere; }
   .contact__card img { width: 96px; height: 96px; }
   .form__row { grid-template-columns: 1fr; }
-  .map__pin { left: var(--pad); right: var(--pad); bottom: var(--pad); min-width: 0; position: relative; margin-top: -40px; margin-inline: 16px; }
+  .map__pin { position: relative; inset: auto; min-width: 0; margin: -48px 16px 0; padding: 18px 20px; }
+  .map__pin:hover { transform: none; }
   .map iframe { height: 380px; }
 
   .footer { min-height: 92svh; }
@@ -902,6 +913,22 @@ input[type="range"]:focus-visible { outline-color: #fff; }
   .credits ul { text-align: left; }
   .footer__mark { font-size: 34vw; }
 }
+
+@media (max-width: 380px) {
+  .hero__slot { width: 1.55em; }
+  .hero__line { gap: .12em; }
+  .contact__card img { width: 76px; height: 76px; }
+  .calc { padding: 18px; }
+}
+
+@media (hover: none) {
+  .print { cursor: default; }
+  .btn::after { display: none; }
+  .btn:hover { color: #fff; }
+  .btn--ink:hover { color: var(--ink); }
+}
+
+html { -webkit-tap-highlight-color: transparent; }
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
